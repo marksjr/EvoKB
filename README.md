@@ -2,6 +2,8 @@
 
 Base de conhecimento corporativa em **PHP 8+ / MySQL 8+** com busca unificada **FULLTEXT**, **RAG híbrido** (chunking + BM25 + embeddings opcionais), fluxo editorial com versionamento e revisão, formulários públicos protegidos, gestão de mídia, multi-idioma com tradução por IA e **assets 100% locais (zero CDN em runtime)**.
 
+> **Foco de ambiente:** o Evo KB foi projetado principalmente para rodar em **servidores Linux** (VPS/dedicado, Apache/Nginx + PHP-FPM) ou **hospedagem compartilhada Linux** (cPanel, etc.). O suporte a ambientes Windows como WampServer/XAMPP é apenas para desenvolvimento local e não é o alvo principal de produção.
+
 ---
 
 ## 📸 Capturas de Tela
@@ -261,7 +263,7 @@ curl -X POST https://kb.seudominio.com/api/external-data \
 - **Extensões PHP obrigatórias:** `pdo`, `pdo_mysql`, `curl`, `json`, `mbstring`, `openssl`, `fileinfo`, `zip`, `dom`, `xml`
 - **Extensões PHP recomendadas/opcionais:** `gd` (manipulação de imagens/avatares — incluída na imagem Docker)
 - **Banco de Dados:** MySQL `8.0+` ou MariaDB `10.5+` (`utf8mb4`)
-- **Servidor Web:** Apache 2.4 (`mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_expires`) ou Nginx + PHP-FPM com **HTTPS/TLS** obrigatório em produção
+- **Servidor Web:** Apache 2.4 (`mod_rewrite`, `mod_headers`, `mod_deflate`, `mod_expires`) ou Nginx + PHP-FPM em **Linux** (servidor próprio ou hospedagem compartilhada), com **HTTPS/TLS** obrigatório em produção. WampServer/XAMPP são suportados apenas para desenvolvimento local.
 - **Ferramentas de build (CI / pré-deploy):** Composer `2.x`, Node.js `20+`
 - **Permissões de escrita:** `config/`, `uploads/`, `storage/`, `logs/`, `install.lock` e `.htaccess` (ajuste de `RewriteBase` pelo instalador)
 
@@ -299,7 +301,9 @@ As variáveis podem ser definidas no ambiente do servidor/container (têm preced
 
 ## 3. Instalação
 
-### 3.1 Opção A — WAMP / XAMPP / Apache local (instalador web)
+### 3.1 Opção A — Desenvolvimento local (WAMP / XAMPP / Apache) com instalador web
+
+> Para **produção**, prefira a Opção B (Docker/Easypanel) ou uma hospedagem/servidor Linux com Apache/Nginx + PHP-FPM. Use WAMP/XAMPP apenas para testar localmente.
 
 1. Copie o projeto para o diretório web (ex.: `C:\wamp64\www\base` ou `htdocs/base`) e ative `mod_rewrite` no Apache.
 2. Instale dependências e compile assets (se ainda não existirem):
