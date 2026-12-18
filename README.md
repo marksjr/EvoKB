@@ -6,8 +6,6 @@ Base de conhecimento corporativa em **PHP 8+ / MySQL 8+** com busca unificada **
 
 ## 📸 Capturas de Tela
 
-Imagens em ordem (`1.png` → `10.png`):
-
 ### 1. Home pública
 ![Home pública do Evo KB](1.png)
 
