@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --primary-color: #2563eb;
+    --primary-rgb: 37 99 235;
+}
+
+.prose a {
+    color: var(--primary-color) !important;
+}
+
+.dark .prose a {
+    color: var(--primary-color) !important;
+    filter: brightness(1.2);
+}

@@ -1,0 +1,132 @@
+Options -Indexes -MultiViews
+
+# --- Compressão GZIP ---
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript application/json
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+    AddOutputFilterByType DEFLATE image/svg+xml font/woff2 font/woff font/ttf
+</IfModule>
+
+# --- Cache de Arquivos Estáticos ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+</IfModule>
+
+# --- Cache-Control Headers ---
+<IfModule mod_headers.c>
+    <FilesMatch "\.(ico|jpe?g|png|gif|webp|svg|woff2?|ttf|eot|css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+RewriteEngine On
+
+# IMPORTANTE: Altere para o caminho da sua instalação
+# Raiz do domínio (ex: https://exemplo.com/) use: RewriteBase /
+# Subdiretório (ex: https://exemplo.com/base/) use: RewriteBase /base/
+RewriteBase /base/
+
+# Bloquear acesso HTTP a diretórios internos/sensíveis (dev, config, logs, storage, docs, releases, scripts, tests, vendor)
+# Nota: /install é liberado apenas antes da instalação e bloqueado automaticamente via install/.htaccess assim que install.lock existir.
+RewriteRule ^(\.agent|\.claude|\.git|\.github|docker|docs|migrations|releases|scripts|skills-unificadas|storage|logs|config|tests|vendor|node_modules)(/|$) - [F,L]
+
+# Bloquear arquivos sensíveis por extensão ou nome de manifesto/configuração
+<FilesMatch "(^\.env(\.|$)|\.(zip|md|sql|log|bak|env|ini|old|orig|neon|lock)$|^(composer|package|package-lock|phpunit)\.(json|xml|dist)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Redirecionar .php legados para URLs amigáveis (301) - apenas requests reais do browser
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/dashboard\.php [NC]
+RewriteRule ^admin/dashboard\.php$ admin/dashboard [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/settings\.php [NC]
+RewriteRule ^admin/settings\.php$ admin/settings [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/menu_manager\.php [NC]
+RewriteRule ^admin/menu_manager\.php$ admin/menu-manager [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/file_manager\.php [NC]
+RewriteRule ^admin/file_manager\.php$ admin/file-manager [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/comments_list\.php [NC]
+RewriteRule ^admin/comments_list\.php$ admin/comments [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/api_logs\.php [NC]
+RewriteRule ^admin/api_logs\.php$ admin/api-logs [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/admin_logs\.php [NC]
+RewriteRule ^admin/admin_logs\.php$ admin/logs [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/history\.php [NC]
+RewriteRule ^admin/history\.php$ admin/history [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/form_categories\.php [NC]
+RewriteRule ^admin/form_categories\.php$ admin/form-categories [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*admin/form_submissions_export\.php [NC]
+RewriteRule ^admin/form_submissions_export\.php$ admin/submissions/export [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/login\.php [NC]
+RewriteRule ^auth/login\.php$ login [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/logout\.php [NC]
+RewriteRule ^auth/logout\.php$ logout [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/register\.php [NC]
+RewriteRule ^auth/register\.php$ register [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/profile\.php [NC]
+RewriteRule ^auth/profile\.php$ auth/profile [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/forgot_password\.php [NC]
+RewriteRule ^auth/forgot_password\.php$ auth/forgot-password [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*auth/reset_password\.php [NC]
+RewriteRule ^auth/reset_password\.php$ auth/reset-password [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*quick_links\.php [NC]
+RewriteRule ^quick_links\.php$ quick-links [R=301,L,QSA]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*index\.php [NC]
+RewriteRule ^index\.php$ / [R=301,L,QSA]
+
+# Compatibilidade para integração externa (passa pelo Router/headers de segurança)
+RewriteRule ^api/external_data\.php$ public/index.php [L,QSA]
+
+# Bloquear acesso HTTP direto a scripts PHP legados fora do Router (P1-01)
+RewriteCond %{THE_REQUEST} \s[^\s]*/(admin|auth|api)/[^?\s]+\.php [NC]
+RewriteRule ^(admin|auth|api)/.+\.php$ - [F,L]
+
+RewriteCond %{THE_REQUEST} \s[^\s]*/(view|page_view|form_view|quick_links|export_pdf|sitemap)\.php [NC]
+RewriteRule ^(view|page_view|form_view|quick_links|export_pdf|sitemap)\.php$ - [F,L]
+
+# Healthcheck isolado (não depende do Router)
+RewriteRule ^health$ health.php [L]
+
+# Não aplicar regras se for um arquivo ou diretório real
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirecionar tudo para a pasta public/index.php
+RewriteRule ^(.*)$ public/index.php [L,QSA]

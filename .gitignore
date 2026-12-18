@@ -1,0 +1,66 @@
+# ==============================================================================
+# Evo KB — .gitignore (Pronto para GitHub / Zero vazamento de dados pessoais)
+# ==============================================================================
+
+# Segredos, ambiente local e trava de instalação
+.env
+.env.*
+!.env.example
+config/config.local.php
+install.lock
+cacert.pem
+
+# Dependências (instaladas via composer / npm ou Docker multi-stage)
+/vendor/
+/node_modules/
+
+# Uploads de usuários, mídias e anexos privados (preserva apenas .htaccess e .gitkeep)
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep
+!/uploads/avatars/
+/uploads/avatars/*
+!/uploads/avatars/.gitkeep
+
+# Armazenamento runtime (cache, backups, temporários, arquivos privados, releases)
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+!/storage/cache/
+/storage/cache/*
+!/storage/cache/.gitkeep
+!/storage/private_uploads/
+/storage/private_uploads/*
+!/storage/private_uploads/.gitkeep
+
+# Logs de runtime
+/logs/*
+!/logs/.htaccess
+!/logs/.gitkeep
+
+# Artefatos locais de desenvolvimento, testes e assistentes IA
+/.agent/
+/.claude/
+/skills-unificadas/
+/releases/
+/AGENTS.md
+/GEMINI.md
+/MAIN.md
+/PLANO-*.md
+/RELATORIO-*.md
+.phpunit.result.cache
+*.zip
+*.log
+*.bak
+*.old
+*.orig
+*.sql.gz
+
+# SO e IDEs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

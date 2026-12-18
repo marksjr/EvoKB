@@ -1,0 +1,10 @@
+parameters:
+    level: 4
+    paths:
+        - src/Services
+        - core
+    bootstrapFiles:
+        - autoload.php
+    ignoreErrors:
+        - '#Function (getConfig|configurarSSLCurl|enviarEmail|slugify|gerarCsrfToken|verificarCsrfToken|registrarLog|registrarBusca|checkRateLimit|adquirirLockIA|liberarLockIA|sanitizeHtml|sanitizeAiAnswer|isSafeHref|validarCodigoIdioma|caminhoArquivoIdioma|showError|__|exigirPermissao|temPermissao|verificarAdmin|getBaseUrl|emailTemplate) not found\.#'
+        - '#Constant (ROOT_PATH|BASE_URL|DB_HOST|DB_NAME|DB_USER|DB_PASS) not found\.#'

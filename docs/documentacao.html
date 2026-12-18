@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual do Usuário — Evo KB</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --primary-light: #dbeafe;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --green-bg: #dcfce7;
+            --amber: #d97706;
+            --amber-bg: #fef3c7;
+            --red: #dc2626;
+            --red-bg: #fee2e2;
+            --blue: #2563eb;
+            --blue-bg: #dbeafe;
+            --purple: #7c3aed;
+            --purple-bg: #ede9fe;
+            --cyan: #0891b2;
+            --cyan-bg: #cffafe;
+            --sidebar-w: 280px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+            overflow-y: auto; z-index: 100; padding-bottom: 40px;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .s-logo { padding: 28px 24px 20px; border-bottom: 1px solid rgba(255,255,255,.08); }
+        .s-logo h1 { color: #fff; font-size: 1.15rem; font-weight: 700; }
+        .s-logo small { color: #94a3b8; font-size: .75rem; }
+        .s-search { padding: 14px 16px; }
+        .s-search input {
+            width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12);
+            background: rgba(255,255,255,.06); color: #fff; font-size: .82rem; outline: none;
+        }
+        .s-search input::placeholder { color: #64748b; }
+        .s-search input:focus { border-color: var(--primary); background: rgba(255,255,255,.1); }
+        .s-group { padding: 16px 0 0; }
+        .s-group-title {
+            padding: 0 24px 6px; font-size: .65rem; text-transform: uppercase;
+            letter-spacing: 1.5px; color: #475569; font-weight: 700;
+        }
+        .s-link {
+            display: flex; align-items: center; gap: 10px; padding: 7px 24px;
+            color: #94a3b8; text-decoration: none; font-size: .82rem;
+            border-left: 3px solid transparent; transition: all .15s;
+        }
+        .s-link:hover { color: #fff; background: rgba(255,255,255,.04); border-left-color: var(--primary); }
+        .s-link .ico { width: 18px; text-align: center; font-size: .9rem; }
+
+        /* ===== MAIN ===== */
+        .main { margin-left: var(--sidebar-w); padding: 40px 56px 80px; max-width: 960px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+            border-radius: 16px; padding: 48px 40px; color: #fff; margin-bottom: 48px;
+        }
+        .hero h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; }
+        .hero p { font-size: 1rem; opacity: .85; max-width: 600px; }
+        .hero-badges { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+        .hero-badge {
+            background: rgba(255,255,255,.18); padding: 6px 16px; border-radius: 20px;
+            font-size: .78rem; font-weight: 600; backdrop-filter: blur(4px);
+        }
+
+        /* ===== SECTIONS ===== */
+        .section { margin-bottom: 56px; scroll-margin-top: 24px; }
+        .section-header {
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 6px; padding-bottom: 12px; border-bottom: 2px solid var(--primary);
+        }
+        .section-header .num {
+            background: var(--primary); color: #fff; width: 36px; height: 36px;
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: .9rem; flex-shrink: 0;
+        }
+        .section-header h2 { font-size: 1.4rem; font-weight: 700; }
+        .section-desc { color: var(--muted); margin-bottom: 24px; font-size: .92rem; }
+
+        /* ===== FEATURE CARDS ===== */
+        .feat {
+            background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+            padding: 28px; margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,.04); transition: box-shadow .2s;
+        }
+        .feat:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+        .feat-title {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 10px;
+        }
+        .feat-title .emoji { font-size: 1.3rem; }
+        .feat p, .feat li { font-size: .9rem; color: #334155; }
+        .feat ul { padding-left: 20px; margin-top: 8px; }
+        .feat li { margin-bottom: 4px; }
+        .feat li strong { color: var(--text); }
+
+        /* ===== STEP BLOCKS ===== */
+        .steps { counter-reset: step; }
+        .step {
+            display: flex; gap: 16px; margin-bottom: 16px;
+            background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px 24px;
+        }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            background: var(--primary-light); color: var(--primary-dark);
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: .85rem; flex-shrink: 0; margin-top: 2px;
+        }
+        .step-content { flex: 1; }
+        .step-content strong { color: var(--text); }
+        .step-content p { font-size: .88rem; color: #475569; margin-top: 2px; }
+
+        /* ===== BADGES ===== */
+        .badge {
+            display: inline-block; padding: 3px 12px; border-radius: 20px;
+            font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px;
+        }
+        .badge-green { background: var(--green-bg); color: var(--green); }
+        .badge-amber { background: var(--amber-bg); color: var(--amber); }
+        .badge-red { background: var(--red-bg); color: var(--red); }
+        .badge-blue { background: var(--blue-bg); color: var(--blue); }
+        .badge-purple { background: var(--purple-bg); color: var(--purple); }
+        .badge-cyan { background: var(--cyan-bg); color: var(--cyan); }
+
+        /* ===== ROLE TABLE ===== */
+        .role-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 12px; }
+        .role-table th { background: #f1f5f9; padding: 10px 14px; text-align: left; font-weight: 600; }
+        .role-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); }
+        .role-table tr:hover { background: #f8fafc; }
+        .check { color: var(--green); font-weight: 700; }
+        .cross { color: #cbd5e1; }
+
+        /* ===== AI BOX ===== */
+        .ai-box {
+            background: linear-gradient(135deg, #ede9fe 0%, #dbeafe 100%);
+            border: 2px solid #c4b5fd; border-radius: 14px; padding: 24px; margin-top: 12px;
+        }
+        .ai-box-title { font-weight: 700; color: var(--purple); margin-bottom: 8px; font-size: .95rem; }
+        .ai-box p, .ai-box li { font-size: .88rem; color: #4c1d95; }
+
+        /* ===== TIP BOX ===== */
+        .tip {
+            background: #f0fdf4; border-left: 4px solid var(--green);
+            border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 16px 0;
+        }
+        .tip-label { font-weight: 700; color: var(--green); font-size: .8rem; text-transform: uppercase; margin-bottom: 4px; }
+        .tip p { font-size: .85rem; color: #166534; }
+
+        .warn {
+            background: #fffbeb; border-left: 4px solid var(--amber);
+            border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 16px 0;
+        }
+        .warn-label { font-weight: 700; color: var(--amber); font-size: .8rem; text-transform: uppercase; margin-bottom: 4px; }
+        .warn p { font-size: .85rem; color: #92400e; }
+
+        /* ===== GALLERY ===== */
+        .field-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px; margin-top: 12px;
+        }
+        .field-item {
+            background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+            padding: 12px 16px; font-size: .84rem;
+        }
+        .field-item strong { display: block; color: var(--primary-dark); font-size: .78rem; margin-bottom: 2px; }
+
+        /* ===== STATUS LEGEND ===== */
+        .status-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+
+        /* ===== MOBILE ===== */
+        .menu-btn {
+            display: none; position: fixed; bottom: 20px; right: 20px; z-index: 200;
+            width: 52px; height: 52px; border-radius: 50%; border: none;
+            background: var(--primary); color: #fff; font-size: 1.4rem; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37,99,235,.4);
+        }
+        #topBtn {
+            position: fixed; bottom: 80px; right: 20px; z-index: 200;
+            width: 42px; height: 42px; border-radius: 50%; border: none;
+            background: #1e293b; color: #fff; font-size: 1.1rem; cursor: pointer;
+            opacity: 0; transition: opacity .3s;
+        }
+        #topBtn.show { opacity: 1; }
+
+        @media (max-width: 900px) {
+            .sidebar { transform: translateX(-100%); transition: transform .3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; padding: 24px 20px 80px; }
+            .menu-btn { display: block; }
+            .hero { padding: 32px 24px; }
+            .hero h1 { font-size: 1.5rem; }
+        }
+        @media print {
+            .sidebar, .menu-btn, #topBtn { display: none !important; }
+            .main { margin-left: 0; max-width: 100%; }
+            .feat, .step { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="s-logo">
+        <h1>Evo KB</h1>
+        <small>Manual do Usuário</small>
+    </div>
+    <div class="s-search">
+        <input type="text" id="search" placeholder="Buscar funcionalidade..." oninput="filtrar(this.value)">
+    </div>
+
+    <div class="s-group">
+        <div class="s-group-title">Introdução</div>
+        <a href="#inicio" class="s-link"><span class="ico">&#127968;</span> Visão Geral</a>
+        <a href="#papeis" class="s-link"><span class="ico">&#128101;</span> Papéis e Permissões</a>
+    </div>
+    <div class="s-group">
+        <div class="s-group-title">Acesso ao Sistema</div>
+        <a href="#login" class="s-link"><span class="ico">&#128274;</span> Login</a>
+        <a href="#registro" class="s-link"><span class="ico">&#128221;</span> Registro de Conta</a>
+        <a href="#senha" class="s-link"><span class="ico">&#128273;</span> Recuperar Senha</a>
+        <a href="#perfil" class="s-link"><span class="ico">&#128100;</span> Meu Perfil</a>
+    </div>
+    <div class="s-group">
+        <div class="s-group-title">Área Pública</div>
+        <a href="#home" class="s-link"><span class="ico">&#128270;</span> Página Inicial e Busca</a>
+        <a href="#busca-ia" class="s-link"><span class="ico">&#129302;</span> Busca Inteligente (IA)</a>
+        <a href="#ver-artigo" class="s-link"><span class="ico">&#128196;</span> Visualizar Artigo</a>
+        <a href="#ver-pagina" class="s-link"><span class="ico">&#128195;</span> Visualizar Página</a>
+        <a href="#ver-form" class="s-link"><span class="ico">&#128203;</span> Preencher Formulário</a>
+        <a href="#quicklinks" class="s-link"><span class="ico">&#128279;</span> Meus Links Rápidos</a>
+    </div>
+    <div class="s-group">
+        <div class="s-group-title">Painel Admin</div>
+        <a href="#dashboard" class="s-link"><span class="ico">&#128202;</span> Dashboard</a>
+        <a href="#artigos" class="s-link"><span class="ico">&#128220;</span> Gerenciar Artigos</a>
+        <a href="#artigo-ia" class="s-link"><span class="ico">&#10024;</span> Criar Artigo com IA</a>
+        <a href="#paginas" class="s-link"><span class="ico">&#128195;</span> Gerenciar Páginas</a>
+        <a href="#formularios" class="s-link"><span class="ico">&#128203;</span> Gerenciar Formulários</a>
+        <a href="#submissoes" class="s-link"><span class="ico">&#128229;</span> Submissões</a>
+        <a href="#categorias" class="s-link"><span class="ico">&#128193;</span> Categorias</a>
+        <a href="#usuarios" class="s-link"><span class="ico">&#128101;</span> Gerenciar Usuários</a>
+        <a href="#arquivos" class="s-link"><span class="ico">&#128190;</span> Gerenciador de Arquivos</a>
+        <a href="#menus" class="s-link"><span class="ico">&#9776;</span> Gerenciador de Menus</a>
+        <a href="#idiomas" class="s-link"><span class="ico">&#127760;</span> Idiomas e Traduções</a>
+        <a href="#traducao-ia" class="s-link"><span class="ico">&#10024;</span> Tradução Automática (IA)</a>
+        <a href="#versoes" class="s-link"><span class="ico">&#128337;</span> Histórico de Versões</a>
+        <a href="#logs" class="s-link"><span class="ico">&#128203;</span> Logs do Sistema</a>
+        <a href="#comentarios" class="s-link"><span class="ico">&#128172;</span> Gerenciar Comentários</a>
+        <a href="#atualizacoes" class="s-link"><span class="ico">&#128259;</span> Sistema de Atualizações</a>
+    </div>
+    <div class="s-group">
+        <div class="s-group-title">Integrações</div>
+        <a href="#google-oauth" class="s-link"><span class="ico">&#127759;</span> Login com Google</a>
+        <a href="#sitemap" class="s-link"><span class="ico">&#128506;</span> Sitemap XML</a>
+        <a href="#api-externa" class="s-link"><span class="ico">&#128268;</span> API de Dados Externos</a>
+        <a href="#api-logs" class="s-link"><span class="ico">&#128203;</span> Logs de API</a>
+    </div>
+</aside>
+
+<!-- MOBILE BUTTON -->
+<button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">&#9776;</button>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>Manual do Usuário — Evo KB</h1>
+        <p>Guia completo de todas as funcionalidades disponíveis no sistema de Base de Conhecimento.</p>
+        <div class="hero-badges">
+            <span class="hero-badge">&#128220; Artigos</span>
+            <span class="hero-badge">&#128195; Páginas</span>
+            <span class="hero-badge">&#128203; Formulários</span>
+            <span class="hero-badge">&#10024; Inteligência Artificial</span>
+            <span class="hero-badge">&#127760; Multi-idioma</span>
+            <span class="hero-badge">&#128101; Multi-usuário</span>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 1. VISÃO GERAL -->
+    <!-- ============================================================ -->
+    <div class="section" id="inicio">
+        <div class="section-header">
+            <span class="num">1</span>
+            <h2>Visão Geral do Sistema</h2>
+        </div>
+        <p class="section-desc">O Evo KB é um sistema completo de Base de Conhecimento que permite criar, organizar e compartilhar conteúdo com sua equipe ou público.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#127919;</span> O que você pode fazer</div>
+            <ul>
+                <li><strong>Criar e publicar artigos</strong> com editor visual rico (negrito, imagens, tabelas, vídeos, código)</li>
+                <li><strong>Gerar conteúdo automaticamente com IA</strong> — artigos completos, resumos, tags e traduções</li>
+                <li><strong>Criar páginas especiais</strong> — conteúdo HTML, links rápidos categorizados ou FAQ (accordion)</li>
+                <li><strong>Construir formulários dinâmicos</strong> com diversos tipos de campo e receber submissões</li>
+                <li><strong>Pesquisar na base</strong> — busca tradicional ou busca inteligente com IA (RAG)</li>
+                <li><strong>Gerenciar usuários</strong> com 3 níveis de acesso e permissões granulares por módulo</li>
+                <li><strong>Organizar menus</strong> de navegação (header e footer) com drag-and-drop</li>
+                <li><strong>Gerenciar arquivos</strong> — upload, pastas, preview e organização completa</li>
+                <li><strong>Traduzir o sistema</strong> para múltiplos idiomas com tradução automática por IA</li>
+                <li><strong>Acompanhar métricas</strong> — dashboard com estatísticas, tendências e alertas de segurança</li>
+                <li><strong>Dar e receber feedback</strong> — likes/dislikes e comentários nos artigos</li>
+                <li><strong>Integrar dados externos</strong> via API REST com chave de autenticação</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 2. PAPÉIS E PERMISSÕES -->
+    <!-- ============================================================ -->
+    <div class="section" id="papeis">
+        <div class="section-header">
+            <span class="num">2</span>
+            <h2>Papéis e Permissões</h2>
+        </div>
+        <p class="section-desc">O sistema possui 3 níveis de acesso. Cada um tem permissões diferentes.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128081;</span> Administrador</div>
+            <p>Acesso total a todas as funcionalidades. Pode gerenciar outros admins, editores e usuários. Vê alertas de segurança no dashboard.</p>
+        </div>
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#9999;&#65039;</span> Editor</div>
+            <p>Acesso ao painel administrativo com <strong>permissões configuráveis por módulo</strong>. O admin define quais módulos o editor pode acessar.</p>
+        </div>
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128100;</span> Usuário</div>
+            <p>Acesso à área pública: leitura de artigos, páginas, preenchimento de formulários, comentários, likes/dislikes e perfil pessoal.</p>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128272;</span> Tabela de Permissões do Editor</div>
+            <p>O administrador pode ativar/desativar cada módulo individualmente para editores:</p>
+            <table class="role-table">
+                <thead><tr><th>Módulo</th><th>O que permite</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Artigos</strong></td><td>Criar, editar, excluir e gerenciar artigos e categorias</td></tr>
+                    <tr><td><strong>Páginas</strong></td><td>Criar, editar, excluir e reordenar páginas</td></tr>
+                    <tr><td><strong>Formulários</strong></td><td>Criar, editar e excluir formulários e categorias de formulários</td></tr>
+                    <tr><td><strong>Respostas</strong></td><td>Visualizar, gerenciar status e excluir submissões de formulários</td></tr>
+                    <tr><td><strong>Comentários</strong></td><td>Gerenciar e excluir comentários de artigos</td></tr>
+                    <tr><td><strong>Mídia</strong></td><td>Upload, organização e exclusão de arquivos</td></tr>
+                    <tr><td><strong>Menus</strong></td><td>Criar, reordenar e excluir itens de menu</td></tr>
+                    <tr><td><strong>Traduções</strong></td><td>Gerenciar idiomas e traduzir strings do sistema</td></tr>
+                    <tr><td><strong>Usuários</strong></td><td>Criar e editar usuários (apenas nível "usuário")</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="warn">
+            <div class="warn-label">Fluxo de Aprovação</div>
+            <p>Se configurado pelo admin, artigos criados por editores vão automaticamente para o status <strong>"Revisão Pendente"</strong> e precisam ser aprovados por um administrador antes da publicação.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 3. LOGIN -->
+    <!-- ============================================================ -->
+    <div class="section" id="login">
+        <div class="section-header">
+            <span class="num">3</span>
+            <h2>Login</h2>
+        </div>
+        <p class="section-desc">Como acessar o sistema.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128274;</span> Entrar no Sistema</div>
+            <p>Na tela de login você pode entrar usando <strong>e-mail ou nome de usuário</strong> + senha.</p>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Digite seu e-mail ou username</strong><p>O sistema aceita qualquer um dos dois para login.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Digite sua senha</strong><p>Use o ícone de olho para visualizar a senha digitada.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Clique em "Entrar"</strong><p>Você será redirecionado para a página inicial ou dashboard.</p></div></div>
+            </div>
+            <div class="warn">
+                <div class="warn-label">Proteção contra ataques</div>
+                <p>Após <strong>5 tentativas incorretas</strong>, sua conta será <strong>bloqueada por 15 minutos</strong>. Além disso, há limite de 10 tentativas por minuto por IP.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#127759;</span> Login com Google</div>
+            <p>Se o administrador configurou a integração com Google OAuth, um botão <strong>"Entrar com Google"</strong> aparece na tela de login.</p>
+            <ul>
+                <li>Clique no botão com o logo do Google para ser redirecionado</li>
+                <li>Selecione ou faça login na sua conta Google</li>
+                <li>Você será autenticado automaticamente no sistema</li>
+                <li>Se sua conta Google não estiver cadastrada e o registro público estiver habilitado, uma conta será criada automaticamente</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">Primeira vez com Google</div>
+                <p>Na primeira vez, o sistema cria sua conta usando os dados do Google (nome, e-mail e foto de perfil). Você pode definir uma senha posteriormente no seu perfil para acessar também com e-mail/senha.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 4. REGISTRO -->
+    <!-- ============================================================ -->
+    <div class="section" id="registro">
+        <div class="section-header">
+            <span class="num">4</span>
+            <h2>Registro de Conta</h2>
+        </div>
+        <p class="section-desc">Criar uma nova conta no sistema (quando habilitado pelo administrador).</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128221;</span> Criar Conta</div>
+            <p>Preencha os seguintes campos:</p>
+            <ul>
+                <li><strong>Nome Completo</strong> — seu nome real</li>
+                <li><strong>Nome de Usuário</strong> — apenas letras, números, ponto e underline</li>
+                <li><strong>E-mail</strong> — e-mail válido para verificação</li>
+                <li><strong>Senha</strong> — precisa ter no mínimo:
+                    <ul>
+                        <li>8 caracteres</li>
+                        <li>1 letra maiúscula</li>
+                        <li>1 número</li>
+                        <li>1 caractere especial (!@#$%...)</li>
+                    </ul>
+                </li>
+                <li><strong>Confirmar Senha</strong> — repita a mesma senha</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">Indicador de força</div>
+                <p>Enquanto digita a senha, um medidor em tempo real mostra se ela está <strong>fraca</strong>, <strong>média</strong> ou <strong>forte</strong>, com checklist dos requisitos.</p>
+            </div>
+            <p>Se a verificação de e-mail estiver ativa, você receberá um link para confirmar seu e-mail antes de poder fazer login.</p>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#127759;</span> Criar Conta com Google</div>
+            <p>Se a integração com Google OAuth estiver configurada, um botão <strong>"Criar conta com Google"</strong> aparece na tela de registro.</p>
+            <ul>
+                <li>Clique no botão para ser redirecionado ao Google</li>
+                <li>O sistema cria automaticamente uma conta com seus dados do Google (nome, e-mail, foto)</li>
+                <li>Uma senha aleatória é gerada — você pode definir sua própria senha no perfil</li>
+                <li>Após o cadastro, você é logado automaticamente</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 5. RECUPERAR SENHA -->
+    <!-- ============================================================ -->
+    <div class="section" id="senha">
+        <div class="section-header">
+            <span class="num">5</span>
+            <h2>Recuperar Senha</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128273;</span> Esqueci Minha Senha</div>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Clique em "Esqueceu a senha?"</strong> na tela de login</div></div>
+                <div class="step"><div class="step-content"><strong>Digite seu e-mail</strong> e clique em enviar</div></div>
+                <div class="step"><div class="step-content"><strong>Acesse o link</strong> recebido por e-mail (válido por 1 hora)</div></div>
+                <div class="step"><div class="step-content"><strong>Defina uma nova senha</strong> seguindo os requisitos de segurança</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 6. PERFIL -->
+    <!-- ============================================================ -->
+    <div class="section" id="perfil">
+        <div class="section-header">
+            <span class="num">6</span>
+            <h2>Meu Perfil</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128100;</span> Gerenciar Dados Pessoais</div>
+            <p>A página de perfil tem <strong>duas abas</strong>:</p>
+
+            <p style="margin-top:12px;"><strong>Aba "Meus Dados":</strong></p>
+            <ul>
+                <li>Visualizar seu nome de usuário e nível de acesso</li>
+                <li><strong>Foto de perfil</strong> — faça upload de uma imagem (JPG, PNG, GIF ou WEBP) para personalizar seu avatar</li>
+                <li>Editar seu <strong>nome completo</strong></li>
+                <li>Alterar sua <strong>senha</strong> (informar senha atual + nova senha + confirmação)</li>
+                <li><strong>Usuários Google</strong> — quem criou conta via Google pode definir uma senha sem informar a senha atual, permitindo login com e-mail/senha também</li>
+                <li>Indicador de força da nova senha em tempo real</li>
+            </ul>
+
+            <div class="tip">
+                <div class="tip-label">Editor de Foto de Perfil</div>
+                <p>Ao selecionar uma imagem, um <strong>editor visual</strong> abre automaticamente com as seguintes ferramentas:</p>
+                <ul style="padding-left:20px;margin-top:8px;">
+                    <li><strong>Recorte circular</strong> — arraste e redimensione a área de corte para enquadrar seu rosto</li>
+                    <li><strong>Zoom</strong> — aproxime ou afaste a imagem com os botões + e -</li>
+                    <li><strong>Rotação</strong> — gire a imagem 45° para esquerda ou direita</li>
+                    <li><strong>Espelhamento</strong> — inverta a imagem na horizontal ou vertical</li>
+                    <li><strong>Reset</strong> — volte ao estado original da imagem</li>
+                    <li><strong>Preview em tempo real</strong> — veja como ficará o avatar circular antes de aplicar</li>
+                </ul>
+                <p style="margin-top:8px;">A imagem final é salva em <strong>512×512 pixels</strong> em alta qualidade. Caso o JavaScript esteja desabilitado, o upload direto (sem editor) continua funcionando normalmente.</p>
+            </div>
+
+            <p style="margin-top:12px;"><strong>Aba "Meus Resultados":</strong></p>
+            <ul>
+                <li>Exibe dados recebidos via integração externa (últimas 24 horas)</li>
+                <li>Cards com métricas, barras de progresso para percentuais</li>
+                <li>Visualização do seu ID externo</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 7. PÁGINA INICIAL E BUSCA -->
+    <!-- ============================================================ -->
+    <div class="section" id="home">
+        <div class="section-header">
+            <span class="num">7</span>
+            <h2>Página Inicial e Busca</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128270;</span> Pesquisar Conteúdo</div>
+            <p>A página inicial oferece busca completa na base de conhecimento:</p>
+            <ul>
+                <li><strong>Busca por texto</strong> — digite palavras-chave para encontrar artigos por título, resumo ou conteúdo</li>
+                <li><strong>Filtro por categoria</strong> — selecione uma categoria no dropdown para limitar resultados</li>
+                <li><strong>Filtro por tag</strong> — clique em uma tag para ver artigos relacionados</li>
+                <li><strong>Busca ao vivo</strong> — enquanto digita, sugestões aparecem automaticamente (dropdown com até 5 resultados)</li>
+            </ul>
+            <p style="margin-top:10px;"><strong>Quando não há busca ativa:</strong> a página exibe todas as categorias como cards, cada uma mostrando seus 5 artigos mais recentes.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 8. BUSCA IA -->
+    <!-- ============================================================ -->
+    <div class="section" id="busca-ia">
+        <div class="section-header">
+            <span class="num">8</span>
+            <h2>Busca Inteligente com IA</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#129302;</span> Pergunte à IA</div>
+            <div class="ai-box">
+                <div class="ai-box-title">&#10024; Como funciona</div>
+                <p>Além da busca tradicional, o sistema oferece busca por <strong>Inteligência Artificial (RAG)</strong>:</p>
+                <ul style="padding-left:20px;margin-top:8px;">
+                    <li>Faça uma <strong>pergunta em linguagem natural</strong> (mínimo 3 caracteres)</li>
+                    <li>A IA analisa todos os artigos publicados e <strong>gera uma resposta</strong> contextualizada</li>
+                    <li>A resposta inclui <strong>citações com links</strong> para os artigos-fonte</li>
+                    <li>Funciona como ter um assistente que leu toda a base de conhecimento</li>
+                </ul>
+            </div>
+            <div class="tip">
+                <div class="tip-label">Exemplo de uso</div>
+                <p>Em vez de buscar "configurar VPN", você pode perguntar: <em>"Como faço para configurar a VPN para acesso remoto?"</em> — e a IA responde com base nos artigos existentes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 9. VER ARTIGO -->
+    <!-- ============================================================ -->
+    <div class="section" id="ver-artigo">
+        <div class="section-header">
+            <span class="num">9</span>
+            <h2>Visualizar Artigo</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128196;</span> O que você pode fazer ao ler um artigo</div>
+            <ul>
+                <li><strong>Ler o conteúdo completo</strong> com formatação rica (imagens, tabelas, código, vídeos)</li>
+                <li><strong>Barra de progresso</strong> no topo — mostra quanto do artigo você já leu conforme rola</li>
+                <li><strong>Curtir ou descurtir</strong> — botões de like/dislike com contadores</li>
+                <li><strong>Comentar</strong> — escreva comentários (requer login) e veja os de outros usuários</li>
+                <li><strong>Excluir comentário</strong> — exclua seus próprios comentários (admins podem excluir qualquer um)</li>
+                <li><strong>Ver artigos relacionados</strong> — sidebar com artigos da mesma categoria</li>
+                <li><strong>Ver tags</strong> — clique em uma tag para buscar artigos com a mesma tag</li>
+                <li><strong>Baixar anexos</strong> — se o artigo tiver arquivos anexados</li>
+                <li><strong>Imprimir</strong> — botão para imprimir o artigo</li>
+                <li><strong>Exportar PDF</strong> — gera uma versão limpa e formatada do artigo para impressão/PDF</li>
+                <li><strong>Copiar link</strong> — botão para copiar a URL do artigo</li>
+                <li><strong>Copiar código</strong> — em blocos de código, botão para copiar com um clique</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">Destaque de busca</div>
+                <p>Se você chegou ao artigo através de uma busca, os termos pesquisados ficam <strong>destacados em amarelo</strong> no texto.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128209;</span> Sumário (TOC)</div>
+            <p>Artigos com <strong>2 ou mais títulos</strong> (H2/H3) exibem automaticamente um <strong>Sumário</strong> (Table of Contents) na sidebar direita.</p>
+            <ul>
+                <li><strong>Gerado automaticamente</strong> a partir dos títulos H2 e H3 do conteúdo</li>
+                <li><strong>Navegação por clique</strong> — clique em um item para rolar suavemente até a seção</li>
+                <li><strong>Destaque de posição</strong> — o item do sumário correspondente à seção visível é destacado automaticamente conforme você rola a página</li>
+                <li><strong>Sticky</strong> — o card do sumário acompanha o scroll para estar sempre acessível</li>
+                <li><strong>Subtítulos indentados</strong> — títulos H3 aparecem com recuo visual para hierarquia clara</li>
+            </ul>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128196;</span> Exportar para PDF</div>
+            <p>Cada artigo possui um botão <strong>"Exportar PDF"</strong> que abre uma versão limpa e formatada do conteúdo em uma nova aba.</p>
+            <ul>
+                <li>Layout otimizado para impressão com tipografia limpa</li>
+                <li>Cabeçalho com título, categoria e data</li>
+                <li>O diálogo de impressão do navegador abre automaticamente</li>
+                <li>Selecione "Salvar como PDF" na impressora para gerar o arquivo</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 10. VER PÁGINA -->
+    <!-- ============================================================ -->
+    <div class="section" id="ver-pagina">
+        <div class="section-header">
+            <span class="num">10</span>
+            <h2>Visualizar Página</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128195;</span> Três Tipos de Página</div>
+
+            <p><strong>1. Conteúdo Normal</strong> — Página HTML padrão com texto formatado, imagens e mídia.</p>
+
+            <p style="margin-top:12px;"><strong>2. Página de Links</strong> — Links organizados por categorias:</p>
+            <ul>
+                <li>Links agrupados por seções/categorias</li>
+                <li>Cada link tem ícone, título e URL</li>
+                <li>Busca ao vivo para filtrar links rapidamente</li>
+                <li>Cliques nos links são rastreados automaticamente</li>
+            </ul>
+
+            <p style="margin-top:12px;"><strong>3. Página Accordion (FAQ)</strong> — Perguntas e respostas expansíveis:</p>
+            <ul>
+                <li>Itens organizados por categorias</li>
+                <li>Clique em um item para expandir/recolher a resposta</li>
+                <li>Busca ao vivo para filtrar por título ou conteúdo</li>
+                <li>Animações suaves de abertura/fechamento</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 11. PREENCHER FORMULÁRIO -->
+    <!-- ============================================================ -->
+    <div class="section" id="ver-form">
+        <div class="section-header">
+            <span class="num">11</span>
+            <h2>Preencher Formulário</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128203;</span> Tipos de Campo Disponíveis</div>
+            <p>Formulários dinâmicos criados pelo admin com os seguintes tipos de campo:</p>
+
+            <div class="field-grid">
+                <div class="field-item"><strong>Texto</strong>Texto curto em uma linha</div>
+                <div class="field-item"><strong>E-mail</strong>Validação de formato de e-mail</div>
+                <div class="field-item"><strong>Data</strong>Seletor de data com calendário</div>
+                <div class="field-item"><strong>Hora</strong>Seletor de horário</div>
+                <div class="field-item"><strong>Data e Hora</strong>Seletor combinado</div>
+                <div class="field-item"><strong>Área de Texto</strong>Texto longo multi-linha</div>
+                <div class="field-item"><strong>Seleção (dropdown)</strong>Escolha uma opção da lista</div>
+                <div class="field-item"><strong>Botões de Rádio</strong>Escolha única entre opções</div>
+                <div class="field-item"><strong>Caixas de Seleção</strong>Múltipla escolha</div>
+                <div class="field-item"><strong>Confirmação</strong>Checkbox (concordo/aceito)</div>
+                <div class="field-item"><strong>Upload de Arquivo</strong>Enviar um arquivo</div>
+                <div class="field-item"><strong>Upload Múltiplo</strong>Enviar vários arquivos</div>
+            </div>
+
+            <ul style="margin-top:16px;">
+                <li>Campos obrigatórios são marcados com <strong>*</strong></li>
+                <li>Arquivos são validados por extensão, tipo e tamanho</li>
+                <li>Upload com drag-and-drop</li>
+                <li>Suporte a máscaras de entrada (ex: telefone, CPF)</li>
+                <li>Pode exigir login para responder</li>
+                <li>Pode limitar a uma resposta por pessoa</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 12. QUICK LINKS -->
+    <!-- ============================================================ -->
+    <div class="section" id="quicklinks">
+        <div class="section-header">
+            <span class="num">12</span>
+            <h2>Meus Links Rápidos</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128279;</span> Gerenciador de Links Pessoais</div>
+            <p>Cada usuário logado pode gerenciar seus próprios links rápidos:</p>
+            <ul>
+                <li><strong>Criar links</strong> com título e URL personalizados</li>
+                <li><strong>Adicionar campos extras</strong> — como login, senha, notas, etc.</li>
+                <li><strong>Campos com senha</strong> — marque um campo como "senha" e ele ficará oculto (&#8226;&#8226;&#8226;&#8226;) com botão de revelar</li>
+                <li><strong>Copiar valores</strong> — clique para copiar qualquer campo para a área de transferência</li>
+                <li><strong>Excluir links</strong> — remova links que não precisa mais</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">Uso ideal</div>
+                <p>Perfeito para guardar acessos a sistemas internos, credenciais de serviços e links frequentes, tudo protegido dentro do sistema.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 13. DASHBOARD -->
+    <!-- ============================================================ -->
+    <div class="section" id="dashboard">
+        <div class="section-header">
+            <span class="num">13</span>
+            <h2>Dashboard</h2>
+        </div>
+        <p class="section-desc">Painel de controle com visão geral de todo o sistema. Acesso: Editores e Administradores.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128202;</span> Métricas e Informações Exibidas</div>
+            <ul>
+                <li><strong>Usuários online</strong> — contador em tempo real com badge animado</li>
+                <li><strong>Revisões pendentes</strong> — quantos artigos aguardam aprovação (com alerta)</li>
+                <li><strong>Taxa de aprovação</strong> — percentual de feedback positivo</li>
+                <li><strong>Eficiência de busca</strong> — percentual de buscas com resultado</li>
+                <li><strong>6 cards de métricas:</strong> Total de artigos, visualizações, usuários, feedbacks, comentários, espaço usado</li>
+                <li><strong>Gráfico semanal</strong> — linha de tendência de acessos vs buscas (7 dias)</li>
+                <li><strong>Atividades recentes</strong> — timeline de ações dos usuários</li>
+                <li><strong>Artigos em revisão</strong> — lista de artigos pendentes com botão "Revisar"</li>
+                <li><strong>Ranking de artigos</strong> — os mais visualizados</li>
+                <li><strong>Lacunas de busca</strong> — termos pesquisados que não retornaram resultados</li>
+                <li><strong>Comentários recentes</strong> — últimos comentários com link para artigo</li>
+                <li><strong>Volume de tráfego</strong> — visitantes únicos hoje, 7 e 30 dias</li>
+            </ul>
+            <div class="warn">
+                <div class="warn-label">Alertas de Segurança (só admin)</div>
+                <p>O dashboard exibe alertas se: a senha do banco de dados for a padrão, ou se a conta admin usar uma senha fraca.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 14. GERENCIAR ARTIGOS -->
+    <!-- ============================================================ -->
+    <div class="section" id="artigos">
+        <div class="section-header">
+            <span class="num">14</span>
+            <h2>Gerenciar Artigos</h2>
+        </div>
+        <p class="section-desc">CRUD completo de artigos com editor rico e recursos de IA.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128220;</span> Listagem de Artigos</div>
+            <p>Exibe todos os artigos em tabela (desktop) ou cards (mobile) com:</p>
+            <ul>
+                <li>Título do artigo</li>
+                <li><strong>Categoria</strong> do artigo</li>
+                <li>Status com badge colorido</li>
+                <li>Data de criação</li>
+                <li>Ações: <strong>Visualizar</strong>, <strong>Editar</strong>, <strong>Excluir</strong></li>
+            </ul>
+            <div class="status-row">
+                <span class="badge badge-green">Publicado</span>
+                <span class="badge badge-amber">Rascunho</span>
+                <span class="badge badge-purple">Revisão Pendente</span>
+                <span class="badge badge-red">Privado</span>
+            </div>
+            <p><strong>Busca e filtros:</strong></p>
+            <ul>
+                <li><strong>Busca por texto</strong> — pesquise por título ou conteúdo do artigo</li>
+                <li><strong>Filtro por status</strong> — Publicado, Rascunho, Revisão Pendente ou Privado</li>
+                <li><strong>Filtro por categoria</strong> — filtre por qualquer categoria cadastrada</li>
+                <li><strong>Botão limpar</strong> — reseta todos os filtros ativos</li>
+            </ul>
+            <p>Paginação com 15 artigos por página, preservando filtros ao navegar entre páginas. Botão "Criar Novo Artigo" no topo.</p>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#9998;&#65039;</span> Criar / Editar Artigo</div>
+            <p>O formulário de artigo oferece os seguintes campos:</p>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Título</strong> <span class="badge badge-red">Obrigatório</span><p>Nome do artigo que aparecerá na busca e listagens.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Status</strong><p>Publicado, Rascunho, Revisão Pendente ou Privado.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Categoria</strong> <span class="badge badge-red">Obrigatório</span><p>Selecione a categoria do artigo.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Tags</strong><p>Palavras-chave separadas por vírgula. Pode gerar com IA.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Resumo</strong><p>Descrição curta do artigo. Pode gerar com IA (máx. 300 caracteres).</p></div></div>
+                <div class="step"><div class="step-content"><strong>Conteúdo</strong> <span class="badge badge-red">Obrigatório</span><p>Editor visual com: negrito, itálico, listas, tabelas, imagens, vídeos, links, código e muito mais.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Anexos</strong><p>Arraste ou selecione arquivos para anexar ao artigo.</p></div></div>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128248;</span> Editor de Conteúdo (Summernote)</div>
+            <p>O editor visual oferece uma barra de ferramentas completa:</p>
+            <ul>
+                <li><strong>Formatação de texto</strong> — negrito, sublinhado, limpar formatação</li>
+                <li><strong>Estilos</strong> — parágrafos, títulos (H1-H6)</li>
+                <li><strong>Cores</strong> — cor do texto e fundo</li>
+                <li><strong>Listas</strong> — ordenadas e não-ordenadas</li>
+                <li><strong>Tabelas</strong> — inserir tabelas com linhas e colunas</li>
+                <li><strong>Links</strong> — inserir e editar hiperlinks</li>
+                <li><strong>Imagens</strong> — upload de imagens diretamente no editor</li>
+                <li><strong>Vídeos</strong> — inserir vídeos do YouTube ou outros</li>
+                <li><strong>Código</strong> — ver e editar HTML diretamente</li>
+                <li><strong>Tela cheia</strong> — expandir editor para tela inteira</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 15. CRIAR ARTIGO COM IA -->
+    <!-- ============================================================ -->
+    <div class="section" id="artigo-ia">
+        <div class="section-header">
+            <span class="num">15</span>
+            <h2>Criar Artigo com Inteligência Artificial</h2>
+        </div>
+
+        <div class="feat">
+            <div class="ai-box">
+                <div class="ai-box-title">&#10024; Recursos de IA na Criação de Artigos</div>
+                <p>O sistema oferece <strong>3 funcionalidades de IA</strong> integradas ao editor:</p>
+            </div>
+
+            <div style="margin-top:20px;">
+                <p><strong>1. Gerar Artigo Completo com IA</strong></p>
+                <div class="steps">
+                    <div class="step"><div class="step-content"><strong>Clique no botão "Gerar Conteúdo (IA)"</strong><p>Um modal abrirá solicitando um prompt.</p></div></div>
+                    <div class="step"><div class="step-content"><strong>Descreva o que deseja</strong><p>Ex: "Artigo sobre como configurar backup automático no servidor Linux"</p></div></div>
+                    <div class="step"><div class="step-content"><strong>Clique em "Gerar"</strong><p>A IA irá gerar automaticamente: <strong>título, tags, resumo e conteúdo completo em HTML</strong>.</p></div></div>
+                    <div class="step"><div class="step-content"><strong>Revise e ajuste</strong><p>Todos os campos são preenchidos automaticamente. Você pode editar qualquer parte antes de salvar.</p></div></div>
+                </div>
+            </div>
+
+            <div style="margin-top:20px;">
+                <p><strong>2. Sugerir Tags com IA</strong></p>
+                <ul>
+                    <li>Clique no botão <strong>"Sugerir Tags"</strong> ao lado do campo de tags</li>
+                    <li>A IA analisa o conteúdo do artigo e sugere <strong>5 tags SEO relevantes</strong></li>
+                    <li>As tags são preenchidas automaticamente no campo</li>
+                </ul>
+            </div>
+
+            <div style="margin-top:20px;">
+                <p><strong>3. Gerar Resumo com IA</strong></p>
+                <ul>
+                    <li>Clique no botão <strong>"Gerar Resumo"</strong> ao lado do campo de resumo</li>
+                    <li>A IA cria um <strong>resumo de até 300 caracteres</strong> baseado no conteúdo</li>
+                    <li>O resumo aparece na busca e na listagem de artigos</li>
+                </ul>
+            </div>
+
+            <div class="tip">
+                <div class="tip-label">Provedores de IA suportados</div>
+                <p>O sistema pode ser configurado para usar qualquer um dos provedores abaixo. Clique no link para ver os modelos disponíveis e escolher o mais adequado:</p>
+                <table class="role-table" style="margin-top:12px;">
+                    <thead><tr><th>Provedor</th><th>Modelos Disponíveis</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Google Gemini</strong></td><td><a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" style="color:var(--primary);text-decoration:underline;">ai.google.dev/gemini-api/docs/pricing</a></td></tr>
+                        <tr><td><strong>OpenAI (ChatGPT)</strong></td><td><a href="https://developers.openai.com/api/docs/pricing" target="_blank" style="color:var(--primary);text-decoration:underline;">developers.openai.com/api/docs/pricing</a></td></tr>
+                        <tr><td><strong>Groq</strong></td><td><a href="https://console.groq.com/docs/models" target="_blank" style="color:var(--primary);text-decoration:underline;">console.groq.com/docs/models</a></td></tr>
+                        <tr><td><strong>Ollama Cloud</strong></td><td><a href="https://ollama.com/search?c=cloud" target="_blank" style="color:var(--primary);text-decoration:underline;">ollama.com/search</a></td></tr>
+                        <tr><td><strong>Anthropic (Claude)</strong></td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview" target="_blank" style="color:var(--primary);text-decoration:underline;">platform.claude.com/docs/.../models</a></td></tr>
+                        <tr><td><strong>DeepSeek</strong></td><td><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" style="color:var(--primary);text-decoration:underline;">api-docs.deepseek.com/quick_start/pricing</a></td></tr>
+                        <tr><td><strong>Grok (xAI)</strong></td><td><a href="https://docs.x.ai/developers/models" target="_blank" style="color:var(--primary);text-decoration:underline;">docs.x.ai/developers/models</a></td></tr>
+                        <tr><td><strong>OpenRouter</strong></td><td><a href="https://openrouter.ai/models" target="_blank" style="color:var(--primary);text-decoration:underline;">openrouter.ai/models</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 16. GERENCIAR PÁGINAS -->
+    <!-- ============================================================ -->
+    <div class="section" id="paginas">
+        <div class="section-header">
+            <span class="num">16</span>
+            <h2>Gerenciar Páginas</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128195;</span> Criar e Editar Páginas</div>
+            <p>Páginas suportam <strong>3 tipos de conteúdo</strong>:</p>
+
+            <div style="margin-top:12px;">
+                <p><strong>Tipo 1: Conteúdo Normal</strong></p>
+                <ul>
+                    <li>Editor visual (Summernote) igual ao de artigos</li>
+                    <li>Botão de <strong>geração de conteúdo com IA</strong></li>
+                </ul>
+            </div>
+
+            <div style="margin-top:12px;">
+                <p><strong>Tipo 2: Página de Links</strong></p>
+                <ul>
+                    <li>Adicionar <strong>categorias</strong> para agrupar links</li>
+                    <li>Dentro de cada categoria, adicionar links com:
+                        <ul>
+                            <li>Ícone (16 opções: link, documento, download, e-mail, telefone, WhatsApp, etc.)</li>
+                            <li>Título do botão</li>
+                            <li>URL de destino</li>
+                            <li>Abrir na mesma aba ou nova aba</li>
+                        </ul>
+                    </li>
+                    <li><strong>Arrastar para reordenar</strong> links e categorias</li>
+                </ul>
+            </div>
+
+            <div style="margin-top:12px;">
+                <p><strong>Tipo 3: Accordion (FAQ)</strong></p>
+                <ul>
+                    <li>Adicionar <strong>seções/categorias</strong></li>
+                    <li>Dentro de cada seção, adicionar itens com:
+                        <ul>
+                            <li>Título (pergunta)</li>
+                            <li>Conteúdo (resposta) — com editor visual ou <strong>geração por IA</strong></li>
+                        </ul>
+                    </li>
+                    <li><strong>Arrastar para reordenar</strong> itens</li>
+                </ul>
+            </div>
+
+            <p style="margin-top:12px;">Campos comuns a todos os tipos: <strong>Título</strong>, <strong>Slug</strong> (URL amigável), <strong>Status</strong> (Publicado/Rascunho/Pendente/Privado).</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 17. FORMULÁRIOS -->
+    <!-- ============================================================ -->
+    <div class="section" id="formularios">
+        <div class="section-header">
+            <span class="num">17</span>
+            <h2>Gerenciar Formulários</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128203;</span> Criar e Gerenciar Formulários Dinâmicos</div>
+            <p>Crie formulários personalizados com campos ilimitados.</p>
+
+            <p style="margin-top:12px;"><strong>Campos do formulário:</strong></p>
+            <ul>
+                <li><strong>Título</strong> — nome visível do formulário</li>
+                <li><strong>Slug</strong> — URL de acesso (ex: /form/meu-formulario)</li>
+                <li><strong>Descrição</strong> — texto explicativo</li>
+                <li><strong>Categoria</strong> — organização</li>
+                <li><strong>Estrutura JSON</strong> — define os campos (tipos suportados listados na seção "Preencher Formulário")</li>
+            </ul>
+
+            <p style="margin-top:12px;"><strong>Configurações disponíveis:</strong></p>
+            <ul>
+                <li><strong>Exigir login</strong> — só usuários logados podem responder</li>
+                <li><strong>Limitar respostas</strong> — uma resposta por usuário/IP</li>
+                <li><strong>Notificação por e-mail</strong> — enviar e-mail ao admin quando houver submissão</li>
+                <li><strong>Proteção anti-spam</strong> — honeypot automático</li>
+            </ul>
+
+            <p style="margin-top:12px;"><strong>Ações na listagem:</strong></p>
+            <ul>
+                <li><strong>Copiar link</strong> — copia URL do formulário para compartilhar</li>
+                <li><strong>Visualizar</strong> — ver o formulário como o usuário vê</li>
+                <li><strong>Editar</strong> — modificar campos e configurações</li>
+                <li><strong>Excluir</strong> — remover formulário</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 18. SUBMISSÕES -->
+    <!-- ============================================================ -->
+    <div class="section" id="submissoes">
+        <div class="section-header">
+            <span class="num">18</span>
+            <h2>Submissões de Formulários</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128229;</span> Gerenciar Respostas</div>
+            <ul>
+                <li><strong>Filtrar por categoria</strong> e/ou por formulário específico</li>
+                <li><strong>Exportar para CSV</strong> — download das respostas em planilha</li>
+                <li><strong>Ver detalhes</strong> — visualizar cada resposta completa com todos os campos</li>
+                <li><strong>Alterar status</strong> da submissão:</li>
+            </ul>
+            <div class="status-row" style="margin-left:20px;">
+                <span class="badge badge-amber">Pendente</span>
+                <span class="badge badge-blue">Em Andamento</span>
+                <span class="badge badge-green">Finalizado</span>
+            </div>
+            <ul>
+                <li><strong>Excluir</strong> submissões individualmente</li>
+                <li>Informações exibidas: nome do formulário, quem respondeu, data e status</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 19. CATEGORIAS -->
+    <!-- ============================================================ -->
+    <div class="section" id="categorias">
+        <div class="section-header">
+            <span class="num">19</span>
+            <h2>Categorias</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128193;</span> Gerenciar Categorias</div>
+            <p>O sistema possui dois tipos de categorias:</p>
+            <ul>
+                <li><strong>Categorias de Artigos</strong> — organizam artigos por tema. Visíveis na busca e página inicial.</li>
+                <li><strong>Categorias de Formulários</strong> — organizam formulários para facilitar a gestão no admin.</li>
+            </ul>
+            <p style="margin-top:8px;">Em ambas: digite o nome da categoria e clique "Criar". Para excluir, clique no ícone de lixeira.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 20. USUÁRIOS -->
+    <!-- ============================================================ -->
+    <div class="section" id="usuarios">
+        <div class="section-header">
+            <span class="num">20</span>
+            <h2>Gerenciar Usuários</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128101;</span> Criar e Gerenciar Contas</div>
+            <p><strong>Criar usuário — campos:</strong></p>
+            <ul>
+                <li>Nome de exibição</li>
+                <li>Nome completo</li>
+                <li>E-mail</li>
+                <li>Senha</li>
+                <li>ID Externo (opcional — para integração com outros sistemas)</li>
+                <li>Nível de acesso: Usuário, Editor ou Admin (apenas admins podem criar editores/admins)</li>
+                <li>Permissões granulares (quando nível = Editor)</li>
+            </ul>
+
+            <p style="margin-top:12px;"><strong>Regras de segurança:</strong></p>
+            <ul>
+                <li>Editores só podem criar usuários de nível "Usuário"</li>
+                <li>Editores não podem editar ou excluir outros editores ou admins</li>
+                <li>Ninguém pode excluir a própria conta</li>
+                <li>Apenas admins podem alterar nível de acesso, permissões e status ativo/inativo</li>
+            </ul>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128269;</span> Busca e Filtros</div>
+            <p>A listagem de usuários possui ferramentas para encontrar rapidamente qualquer usuário:</p>
+            <ul>
+                <li><strong>Busca por texto</strong> — pesquise por nome de usuário, nome completo ou e-mail</li>
+                <li><strong>Filtro por nível</strong> — filtre por Admin, Editor ou Usuário</li>
+                <li><strong>Paginação</strong> — exibe 20 usuários por página com navegação completa</li>
+                <li><strong>Contador total</strong> — mostra quantos usuários existem (com filtros aplicados)</li>
+                <li><strong>Botão limpar</strong> — reseta todos os filtros ativos</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 21. GERENCIADOR DE ARQUIVOS -->
+    <!-- ============================================================ -->
+    <div class="section" id="arquivos">
+        <div class="section-header">
+            <span class="num">21</span>
+            <h2>Gerenciador de Arquivos</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128190;</span> Upload e Organização de Mídia</div>
+            <p>Gerenciador completo de arquivos com as seguintes funcionalidades:</p>
+            <ul>
+                <li><strong>Enviar arquivos</strong> — clique no botão de upload ou <strong>arraste e solte</strong> (drag-and-drop)</li>
+                <li><strong>Criar pastas</strong> — organize seus arquivos em diretórios</li>
+                <li><strong>Navegar</strong> — breadcrumbs para navegar entre pastas</li>
+                <li><strong>Preview</strong> — visualize imagens e vídeos diretamente no navegador (modal)</li>
+                <li><strong>Buscar</strong> — filtre arquivos por nome</li>
+                <li><strong>Copiar URL</strong> — copie o link direto do arquivo para a área de transferência</li>
+                <li><strong>Excluir</strong> — remova arquivos ou pastas inteiras</li>
+                <li><strong>Seleção em lote</strong> — selecione múltiplos arquivos e exclua de uma vez</li>
+                <li><strong>Selecionar todos</strong> — checkbox para selecionar/desselecionar todos</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">Segurança</div>
+                <p>Arquivos PHP e outros executáveis são <strong>bloqueados automaticamente</strong>. Todos os uploads são validados por extensão e tipo MIME.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 22. GERENCIADOR DE MENUS -->
+    <!-- ============================================================ -->
+    <div class="section" id="menus">
+        <div class="section-header">
+            <span class="num">22</span>
+            <h2>Gerenciador de Menus</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#9776;</span> Construir Menus de Navegação</div>
+            <p>Monte os menus do site com drag-and-drop:</p>
+
+            <p style="margin-top:12px;"><strong>Adicionar item ao menu:</strong></p>
+            <ul>
+                <li><strong>Título</strong> — texto que aparece no menu</li>
+                <li><strong>URL</strong> — link de destino</li>
+                <li><strong>Posição</strong> — Header (topo) ou Footer (rodapé)</li>
+                <li><strong>Menu pai</strong> — opcional, para criar submenus</li>
+                <li><strong>Abertura</strong> — mesma aba ou nova aba</li>
+            </ul>
+
+            <p style="margin-top:12px;"><strong>Organizar menus:</strong></p>
+            <ul>
+                <li><strong>Arrastar para reordenar</strong> — mude a ordem dos itens com drag-and-drop</li>
+                <li><strong>Submenus</strong> — crie hierarquia de menus</li>
+                <li><strong>Páginas do sistema</strong> — sidebar mostra todas as páginas disponíveis para adicionar rapidamente ao menu</li>
+                <li><strong>Excluir</strong> — remova itens individualmente</li>
+                <li><strong>Salvamento automático</strong> — alterações de ordem são salvas automaticamente</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 23. IDIOMAS -->
+    <!-- ============================================================ -->
+    <div class="section" id="idiomas">
+        <div class="section-header">
+            <span class="num">23</span>
+            <h2>Idiomas e Traduções</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#127760;</span> Gerenciar Idiomas do Sistema</div>
+            <p>O sistema suporta múltiplos idiomas (PT-BR, EN, ES e outros que você criar).</p>
+
+            <p style="margin-top:12px;"><strong>Funcionalidades:</strong></p>
+            <ul>
+                <li><strong>Adicionar idioma</strong> — nome e código (ex: "Français", "fr"). A IA pode detectar automaticamente o idioma pelo nome.</li>
+                <li><strong>Definir idioma padrão</strong> — escolha qual idioma é o principal do sistema</li>
+                <li><strong>Traduzir strings</strong> — edite cada chave de tradução manualmente no editor</li>
+                <li><strong>Buscar chaves</strong> — filtre rapidamente as chaves de tradução</li>
+                <li><strong>Excluir idioma</strong> — remova idiomas (não é possível remover o padrão)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 24. TRADUÇÃO COM IA -->
+    <!-- ============================================================ -->
+    <div class="section" id="traducao-ia">
+        <div class="section-header">
+            <span class="num">24</span>
+            <h2>Tradução Automática com IA</h2>
+        </div>
+
+        <div class="feat">
+            <div class="ai-box">
+                <div class="ai-box-title">&#10024; Traduzir Todo o Sistema Automaticamente</div>
+                <p>Na tela de tradução de um idioma, clique no botão <strong>"Traduzir com IA"</strong> para traduzir automaticamente todas as strings do sistema.</p>
+                <ul style="padding-left:20px;margin-top:8px;">
+                    <li>A IA traduz em <strong>lotes de 50 strings</strong> por vez</li>
+                    <li>Uma barra de <strong>progresso</strong> mostra o andamento</li>
+                    <li>Você pode <strong>resetar</strong> as traduções para re-traduzir do zero</li>
+                    <li>Após a tradução, você pode <strong>ajustar manualmente</strong> qualquer string</li>
+                    <li>As traduções são <strong>salvas no banco de dados</strong> e cacheadas em arquivo</li>
+                </ul>
+            </div>
+            <div class="tip">
+                <div class="tip-label">Dica</div>
+                <p>Use "Resetar" primeiro se quiser re-traduzir um idioma inteiro. Depois clique em "Traduzir com IA" e aguarde o processamento de todos os lotes.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 25. HISTÓRICO DE VERSÕES -->
+    <!-- ============================================================ -->
+    <div class="section" id="versoes">
+        <div class="section-header">
+            <span class="num">25</span>
+            <h2>Histórico de Versões</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128337;</span> Controle de Versões de Artigos</div>
+            <p>Toda vez que um artigo é editado, a <strong>versão anterior é salva automaticamente</strong>.</p>
+            <ul>
+                <li><strong>Ver histórico</strong> — acessível a partir da tela de edição do artigo</li>
+                <li><strong>Lista de versões</strong> — data/hora, nome do editor que fez a alteração</li>
+                <li><strong>Preview do conteúdo</strong> — expanda para ver o conteúdo de qualquer versão anterior</li>
+                <li><strong>Restaurar versão</strong> — com um clique, restaure título, conteúdo e resumo de uma versão anterior</li>
+            </ul>
+            <div class="warn">
+                <div class="warn-label">Atenção</div>
+                <p>Ao restaurar uma versão, o conteúdo atual é sobrescrito. A versão atual também é salva no histórico antes da restauração.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 26. LOGS -->
+    <!-- ============================================================ -->
+    <div class="section" id="logs">
+        <div class="section-header">
+            <span class="num">26</span>
+            <h2>Logs do Sistema</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128203;</span> Auditoria de Ações</div>
+            <p>Todas as ações importantes são registradas automaticamente:</p>
+            <ul>
+                <li><strong>Buscar</strong> — pesquise nos logs por palavra-chave</li>
+                <li><strong>Filtrar por tipo</strong> — botões rápidos para filtrar:
+                    <ul>
+                        <li><span class="badge badge-green">LOGIN</span> Entradas no sistema</li>
+                        <li><span class="badge badge-blue">CREATE</span> Criações de conteúdo</li>
+                        <li><span class="badge badge-amber">UPDATE</span> Edições e atualizações</li>
+                        <li><span class="badge badge-red">DELETE</span> Exclusões</li>
+                    </ul>
+                </li>
+                <li><strong>Cada registro mostra:</strong> data/hora, usuário, ação, detalhes e IP</li>
+                <li><strong>Rotação automática</strong> — logs antigos são limpos automaticamente conforme dias de retenção configurados</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 27. COMENTÁRIOS -->
+    <!-- ============================================================ -->
+    <div class="section" id="comentarios">
+        <div class="section-header">
+            <span class="num">27</span>
+            <h2>Gerenciar Comentários</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128172;</span> Painel de Comentários</div>
+            <ul>
+                <li><strong>Lista todos os comentários</strong> do sistema com paginação</li>
+                <li>Cada comentário mostra: autor (com avatar), nível do usuário, data, texto e link para o artigo</li>
+                <li><strong>Responder</strong> — link direto para o artigo para adicionar uma resposta</li>
+                <li><strong>Excluir</strong> — administradores podem excluir qualquer comentário</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 28. API EXTERNA -->
+    <!-- ============================================================ -->
+    <div class="section" id="api-externa">
+        <div class="section-header">
+            <span class="num">28</span>
+            <h2>API de Dados Externos</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128268;</span> Integração com Sistemas Externos</div>
+            <p>O sistema expõe uma API REST para receber dados de sistemas externos. Suporta <strong>dois modos de envio</strong> e <strong>dois comportamentos de dados</strong>.</p>
+
+            <!-- MODO ÚNICO -->
+            <p style="margin-top:20px;font-size:1rem;"><strong>Modo 1: Funcionário Único</strong></p>
+            <p>Envie dados de um funcionário por requisição. O comportamento padrão <strong>substitui todos os dados anteriores</strong> — chaves que não forem enviadas são apagadas do banco:</p>
+            <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:10px 0;">POST /api/external_data.php
+Header: X-API-KEY: sua-chave-aqui
+
+{
+  "external_id": "func_001",
+  "data": {
+    "meta": "batida",
+    "comissao": "R$500",
+    "setor": "TI"
+  }
+}</pre>
+
+            <!-- MODO LOTE -->
+            <p style="margin-top:20px;font-size:1rem;"><strong>Modo 2: Envio em Lote (batch)</strong></p>
+            <p>Envie dados de <strong>até 500 funcionários</strong> em uma única requisição:</p>
+            <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:10px 0;">POST /api/external_data.php
+Header: X-API-KEY: sua-chave-aqui
+
+{
+  "batch": [
+    {"external_id": "func_001", "data": {"meta": "batida", "comissao": "R$500"}},
+    {"external_id": "func_002", "data": {"meta": "venda", "comissao": "R$800"}},
+    {"external_id": "func_003", "data": {"meta": "batida", "comissao": "R$300"}}
+  ]
+}</pre>
+
+            <!-- COMPORTAMENTO DE DADOS -->
+            <p style="margin-top:24px;font-size:1rem;"><strong>Comportamento dos Dados: Substituir vs Mesclar</strong></p>
+
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:20px;margin:12px 0;">
+                <p style="font-weight:700;color:#166534;margin-bottom:8px;">Padr&atilde;o (sem "merge") — Substituir</p>
+                <p style="font-size:.88rem;color:#166534;">Ao enviar dados, <strong>todas as chaves antigas do funcion&aacute;rio s&atilde;o apagadas</strong> e apenas as novas s&atilde;o salvas. Dados que n&atilde;o forem mais enviados s&atilde;o <strong>removidos automaticamente do banco</strong>.</p>
+                <pre style="background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;font-size:.8rem;overflow-x:auto;margin:10px 0;">// Dia 1: envia meta, comissao, dias
+{"external_id": "func_001", "data": {"meta": "batida", "comissao": "R$500", "dias": 7}}
+// Banco: meta, comissao, dias &#10003;
+
+// Dia 2: envia s&oacute; meta e comissao (sem dias)
+{"external_id": "func_001", "data": {"meta": "batida", "comissao": "R$600"}}
+// Banco: meta, comissao &#10003; — "dias" foi APAGADO automaticamente</pre>
+            </div>
+
+            <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:20px;margin:12px 0;">
+                <p style="font-weight:700;color:#1e40af;margin-bottom:8px;">Com "merge": true — Mesclar</p>
+                <p style="font-size:.88rem;color:#1e40af;">Apenas adiciona ou atualiza as chaves enviadas. Dados antigos que n&atilde;o vieram na requisi&ccedil;&atilde;o <strong>permanecem no banco</strong>.</p>
+                <pre style="background:#1e293b;color:#e2e8f0;padding:14px;border-radius:8px;font-size:.8rem;overflow-x:auto;margin:10px 0;">// Adicionar campo "bonus" sem apagar os dados existentes
+{"external_id": "func_001", "merge": true, "data": {"bonus": "R$200"}}
+// Banco: meta, comissao, bonus &#10003; — dados antigos preservados</pre>
+            </div>
+
+            <table class="role-table" style="margin-top:16px;">
+                <thead><tr><th>Situação</th><th>O que usar</th></tr></thead>
+                <tbody>
+                    <tr><td>Enviar todos os dados atuais do funcionário</td><td>Não precisa de nada (padrão) — dados obsoletos são apagados</td></tr>
+                    <tr><td>Adicionar um campo novo sem apagar os outros</td><td><code>"merge": true</code></td></tr>
+                    <tr><td>Atualizar 500 funcionários de uma vez</td><td><code>"batch": [...]</code></td></tr>
+                    <tr><td>Atualizar 500 sem apagar dados antigos</td><td><code>"merge": true, "batch": [...]</code></td></tr>
+                </tbody>
+            </table>
+
+            <!-- CARACTERÍSTICAS -->
+            <p style="margin-top:24px;font-size:1rem;"><strong>Características gerais:</strong></p>
+            <ul>
+                <li><strong>Autenticação</strong> — via header <code>X-API-KEY</code></li>
+                <li><strong>Rate limiting</strong> — máximo 60 requisições por minuto por IP</li>
+                <li><strong>Limite de lote</strong> — máximo <strong>500 itens</strong> por requisição em modo batch</li>
+                <li><strong>Transação única</strong> — todos os itens são salvos em uma transação. Se um falhar, nenhum é salvo</li>
+                <li><strong>Validação prévia</strong> — todos os itens são validados antes de processar. Erros indicam o número do item</li>
+                <li><strong>Limpeza automática</strong> — no modo padrão (substituir), dados que não são mais enviados são removidos do banco automaticamente</li>
+                <li><strong>Visualização</strong> — os dados aparecem na aba "Meus Resultados" do perfil do usuário vinculado</li>
+            </ul>
+
+            <div class="tip">
+                <div class="tip-label">Quando usar cada modo</div>
+                <p><strong>Único:</strong> atualizações em tempo real (ex: um funcionário finalizou uma avaliação).<br>
+                <strong>Lote:</strong> sincronizações em massa (ex: atualizar dados de todos os 500 funcionários de uma vez).<br>
+                <strong>Merge:</strong> quando precisar adicionar campos extras sem perder os existentes.</p>
+            </div>
+
+            <div class="warn">
+                <div class="warn-label">Respostas da API</div>
+                <p><strong>Sucesso único:</strong> <code>{"success": true, "message": "...", "mode": "replace"}</code><br>
+                <strong>Sucesso lote:</strong> <code>{"success": true, "processed": 500, "mode": "replace"}</code><br>
+                <strong>Sucesso merge:</strong> <code>{"success": true, "mode": "merge"}</code><br>
+                <strong>Erro de limite:</strong> <code>{"error": "Batch too large: 800 items. Maximum is 500 per request."}</code><br>
+                <strong>Erro de validação:</strong> <code>{"error": "Validation failed.", "details": ["Item #3: ..."]}</code></p>
+            </div>
+
+            <!-- EXEMPLO PRÁTICO -->
+            <div style="margin-top:24px;">
+                <p style="font-size:1rem;"><strong>Exemplo Prático: Resultados de Equipe Comercial</strong></p>
+                <p>Abaixo um exemplo real de como uma empresa enviaria dados de desempenho diário de vendas:</p>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:24px;margin:16px 0;">
+                <p style="font-weight:700;color:var(--primary-dark);margin-bottom:12px;">Exemplo: Envio Único — 1 Vendedor</p>
+                <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:10px;font-size:.78rem;overflow-x:auto;line-height:1.5;">POST /api/external_data.php
+Header: X-API-KEY: sua-chave-aqui
+
+{
+  "external_id": "EMP-001",
+  "data": {
+    "nome": "Carlos Silva",
+    "cargo": "Vendedor S&ecirc;nior",
+    "setor": "Comercial",
+    "loja": "Filial Centro",
+
+    "vendas_ontem": "R$3.450,00",
+    "qtd_vendas_ontem": "18",
+    "ticket_medio_ontem": "R$191,67",
+    "taxa_conversao_ontem": "81.8%",
+
+    "vendas_semana": "R$18.720,00",
+    "vendas_mes": "R$52.340,00",
+
+    "meta_mes": "R$60.000,00",
+    "atingimento_meta": "87.2%",
+    "falta_para_meta": "R$7.660,00",
+
+    "percentual_comissao": "4.5%",
+    "comissao_acumulada": "R$2.355,30",
+
+    "desempenho_geral": "87.2%",
+    "ranking_equipe": "2&ordm; de 12",
+    "satisfacao_cliente": "94.3%"
+  }
+}</pre>
+            </div>
+
+            <div style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:24px;margin:16px 0;">
+                <p style="font-weight:700;color:var(--primary-dark);margin-bottom:12px;">Exemplo: Envio em Lote — 5 Funcion&aacute;rios</p>
+                <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:10px;font-size:.78rem;overflow-x:auto;line-height:1.5;">POST /api/external_data.php
+Header: X-API-KEY: sua-chave-aqui
+
+{
+  "batch": [
+    {
+      "external_id": "EMP-001",
+      "data": {
+        "nome": "Carlos Silva", "cargo": "Vendedor S&ecirc;nior",
+        "vendas_ontem": "R$3.450", "vendas_semana": "R$18.720",
+        "vendas_mes": "R$52.340", "atingimento_meta": "87.2%",
+        "comissao_acumulada": "R$2.355", "desempenho_geral": "87.2%"
+      }
+    },
+    {
+      "external_id": "EMP-002",
+      "data": {
+        "nome": "Marina Oliveira", "cargo": "Vendedora Pleno",
+        "vendas_ontem": "R$4.120", "vendas_semana": "R$22.350",
+        "vendas_mes": "R$61.800", "atingimento_meta": "112.4%",
+        "comissao_acumulada": "R$3.090", "desempenho_geral": "112.4%"
+      }
+    },
+    {
+      "external_id": "EMP-003",
+      "data": {
+        "nome": "Jo&atilde;o Mendes", "cargo": "Vendedor J&uacute;nior",
+        "vendas_ontem": "R$1.280", "vendas_semana": "R$7.450",
+        "vendas_mes": "R$28.900", "atingimento_meta": "72.3%",
+        "comissao_acumulada": "R$867", "desempenho_geral": "72.3%"
+      }
+    },
+    {
+      "external_id": "EMP-004",
+      "data": {
+        "nome": "Fernanda Costa", "cargo": "Analista de Suporte",
+        "chamados_ontem": "34", "taxa_resolucao_ontem": "91.2%",
+        "chamados_mes": "612", "atingimento_meta": "104.6%",
+        "satisfacao_cliente": "96.2%", "desempenho_geral": "96.2%"
+      }
+    },
+    {
+      "external_id": "EMP-005",
+      "data": {
+        "nome": "Ana Rodrigues", "cargo": "Gerente Comercial",
+        "vendas_equipe_mes": "R$312.500", "atingimento_equipe": "89.3%",
+        "funcionarios_na_meta": "5 de 12",
+        "comissao_propria": "R$4.687", "desempenho_geral": "89.3%"
+      }
+    }
+  ]
+}</pre>
+            </div>
+
+            <div class="tip">
+                <div class="tip-label">Campos com exibi&ccedil;&atilde;o especial no perfil</div>
+                <p>O painel do funcion&aacute;rio detecta automaticamente:<br>
+                <strong>Valores com %</strong> (ex: "87.2%") &rarr; exibidos com <strong>barra de progresso</strong><br>
+                <strong>Valores com R$</strong> (ex: "R$3.450") &rarr; exibidos com <strong>&iacute;cone de dinheiro</strong><br>
+                <strong>Outros valores</strong> &rarr; exibidos com &iacute;cone de gr&aacute;fico padr&atilde;o</p>
+            </div>
+
+            <div style="background:#ede9fe;border:1px solid #c4b5fd;border-radius:12px;padding:20px;margin:16px 0;">
+                <p style="font-weight:700;color:#5b21b6;margin-bottom:8px;">&#128187; Arquivo de Exemplo Pronto para Teste</p>
+                <p style="font-size:.88rem;color:#6d28d9;">O arquivo <code>api/exemplo_envio_api.php</code> cont&eacute;m um script PHP completo e funcional com os dois exemplos acima. Basta configurar a URL e chave de API, acessar pelo navegador e os dados ser&atilde;o enviados para demonstra&ccedil;&atilde;o.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 29. LOGS DE API -->
+    <!-- ============================================================ -->
+    <div class="section" id="api-logs">
+        <div class="section-header">
+            <span class="num">29</span>
+            <h2>Logs de API</h2>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128203;</span> Monitorar Integrações</div>
+            <ul>
+                <li><strong>Lista de requisições</strong> recebidas pela API externa</li>
+                <li><strong>Status</strong> — <span class="badge badge-green">Sucesso</span> ou <span class="badge badge-red">Erro</span></li>
+                <li><strong>ID Externo</strong> — identificação do remetente</li>
+                <li><strong>Mensagem</strong> — descrição da requisição</li>
+                <li><strong>Ver detalhes</strong> — modal com IP e payload JSON completo formatado</li>
+                <li><strong>Paginação</strong> com 20 itens por página</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 30. LOGIN COM GOOGLE (CONFIGURAÇÃO) -->
+    <!-- ============================================================ -->
+    <div class="section" id="google-oauth">
+        <div class="section-header">
+            <span class="num">30</span>
+            <h2>Login com Google</h2>
+        </div>
+        <p class="section-desc">Configurar autenticação via Google OAuth 2.0 para login e registro.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#9881;</span> Configuração no Google Cloud Console</div>
+            <p>Para habilitar o login com Google, o administrador precisa:</p>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Criar projeto no Google Cloud Console</strong><p>Acesse <strong>console.cloud.google.com</strong> e crie um novo projeto ou selecione um existente.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Ativar a API</strong><p>Vá em <strong>APIs & Services > Library</strong> e ative a <strong>Google+ API</strong> ou <strong>People API</strong>.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Criar credenciais OAuth 2.0</strong><p>Em <strong>APIs & Services > Credentials</strong>, crie um <strong>OAuth 2.0 Client ID</strong> do tipo "Web application".</p></div></div>
+                <div class="step"><div class="step-content"><strong>Configurar URI de redirecionamento</strong><p>Adicione a URI: <code>https://seudominio.com/base/auth/google-callback</code> (ajuste conforme seu domínio e caminho).</p></div></div>
+                <div class="step"><div class="step-content"><strong>Copiar Client ID e Client Secret</strong><p>Anote os valores gerados pelo Google.</p></div></div>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128295;</span> Configuração no Evo KB</div>
+            <p>No painel admin, vá em <strong>Configurações</strong> e preencha:</p>
+            <ul>
+                <li><strong>Google Client ID</strong> — o Client ID copiado do Google Console</li>
+                <li><strong>Google Client Secret</strong> — o Client Secret copiado do Google Console</li>
+            </ul>
+            <p style="margin-top:12px;">Após salvar, os botões de login/registro com Google aparecem automaticamente nas páginas de login e registro.</p>
+            <div class="warn">
+                <div class="warn-label">URI de redirecionamento</div>
+                <p>A URI configurada no Google Console deve ser <strong>exatamente igual</strong> à gerada pelo sistema: <code>{seu_domínio}/auth/google-callback</code>. Qualquer diferença (http vs https, barra final, caminho) causa erro <strong>redirect_uri_mismatch</strong>.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128100;</span> Comportamento para Usuários</div>
+            <ul>
+                <li><strong>Usuário existente</strong> — se o e-mail Google já está cadastrado, faz login normalmente e atualiza a foto de perfil se vazia</li>
+                <li><strong>Novo usuário + registro habilitado</strong> — cria conta automaticamente com dados do Google (nome, e-mail, foto) e senha aleatória</li>
+                <li><strong>Novo usuário + registro desabilitado</strong> — exibe erro informando que o registro está desativado</li>
+                <li><strong>Definir senha</strong> — usuários que entraram via Google podem definir uma senha no perfil para acessar também com e-mail/senha (sem precisar informar a senha atual)</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 31. SITEMAP XML -->
+    <!-- ============================================================ -->
+    <div class="section" id="sitemap">
+        <div class="section-header">
+            <span class="num">31</span>
+            <h2>Sitemap XML</h2>
+        </div>
+        <p class="section-desc">Mapa do site para mecanismos de busca (SEO).</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128506;</span> Sitemap Automático</div>
+            <p>O sistema gera automaticamente um <strong>sitemap.xml</strong> acessível em <code>/sitemap.xml</code> para indexação por mecanismos de busca (Google, Bing, etc.).</p>
+            <ul>
+                <li><strong>Página inicial</strong> — prioridade 1.0, atualização diária</li>
+                <li><strong>Artigos publicados</strong> — prioridade 0.8, atualização semanal, com data de modificação</li>
+                <li><strong>Páginas publicadas</strong> — prioridade 0.6, atualização mensal, com data de modificação</li>
+            </ul>
+            <div class="tip">
+                <div class="tip-label">SEO</div>
+                <p>O sitemap segue o protocolo <strong>sitemaps.org</strong> e é gerado dinamicamente. Basta submeter a URL <code>https://seudominio.com/sitemap.xml</code> no Google Search Console para melhorar a indexação.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 32. SISTEMA DE ATUALIZAÇÕES -->
+    <!-- ============================================================ -->
+    <div class="section" id="atualizacoes">
+        <div class="section-header">
+            <span class="num">32</span>
+            <h2>Sistema de Atualizações</h2>
+        </div>
+        <p class="section-desc">Atualize o sistema diretamente pelo painel administrativo com backup automático e rollback.</p>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#9881;</span> Configuração Inicial</div>
+            <p>Antes de usar o sistema de atualizações, é necessário configurar a <strong>URL do Manifesto</strong> nas configurações do sistema.</p>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Acesse Configurações</strong><p>No menu do painel, vá em <strong>Configurações</strong> &gt; aba <strong>Atualizações</strong>.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Informe a URL do Manifesto</strong><p>Cole a URL completa do arquivo <code>manifest.json</code> hospedado no seu servidor de distribuição (ex: <code>https://seudominio.com/releases/manifest.json</code>).</p></div></div>
+                <div class="step"><div class="step-content"><strong>Salve</strong><p>Clique em Salvar. A versão atual do sistema é exibida como somente leitura — não pode ser alterada manualmente.</p></div></div>
+            </div>
+            <div class="warn">
+                <div class="warn-label">Importante</div>
+                <p>A versão do sistema é controlada automaticamente pelo processo de atualização. Ela não pode ser editada manualmente para garantir a integridade do versionamento.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128270;</span> Verificar Atualizações</div>
+            <p>Na página <strong>Atualizações</strong> do painel admin:</p>
+            <ul>
+                <li>A <strong>versão atual</strong> é exibida no topo</li>
+                <li>Clique em <strong>"Verificar Atualizações"</strong> para consultar o manifesto remoto</li>
+                <li>Se houver uma versão mais recente, o sistema exibe a nova versão, data de lançamento e changelog</li>
+                <li>Se já estiver na última versão, uma mensagem de confirmação é exibida</li>
+            </ul>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128229;</span> Instalar Atualização</div>
+            <p>Quando uma atualização está disponível, o botão <strong>"Instalar Atualização"</strong> aparece. O processo é automático:</p>
+            <div class="steps">
+                <div class="step"><div class="step-content"><strong>Download</strong><p>O sistema baixa o pacote ZIP da URL informada no manifesto.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Verificação de integridade</strong><p>Se o manifesto inclui checksum SHA-256, o arquivo é verificado antes de prosseguir.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Backup automático</strong><p>Todos os arquivos que serão sobrescritos são copiados para <code>storage/backups/</code> antes da extração.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Extração</strong><p>Os novos arquivos são extraídos e sobrescrevem os antigos. Arquivos protegidos (configurações, uploads, banco) <strong>nunca</strong> são sobrescritos.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Atualização da versão</strong><p>A versão no banco de dados é atualizada e o log é registrado.</p></div></div>
+            </div>
+            <div class="tip">
+                <div class="tip-label">Arquivos protegidos</div>
+                <p>Os seguintes caminhos <strong>nunca</strong> são sobrescritos durante uma atualização: <code>config/config.php</code>, <code>config/db.php</code>, <code>.env</code>, <code>uploads/</code>, <code>storage/</code>, <code>install/</code>. Isso garante que suas configurações e dados permaneçam intactos.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128259;</span> Rollback (Reverter)</div>
+            <p>Se algo der errado após uma atualização, você pode reverter para a versão anterior:</p>
+            <ul>
+                <li>Na página de Atualizações, clique em <strong>"Reverter Última Atualização"</strong></li>
+                <li>O sistema restaura todos os arquivos do backup e reverte a versão no banco</li>
+                <li>Um registro de rollback é salvo no histórico</li>
+            </ul>
+            <div class="warn">
+                <div class="warn-label">Atenção</div>
+                <p>O rollback restaura apenas <strong>arquivos</strong>. Alterações no banco de dados (novas tabelas, colunas) feitas pela atualização <strong>não são revertidas</strong> automaticamente.</p>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128203;</span> Histórico de Atualizações</div>
+            <p>Todas as atualizações (bem-sucedidas, com falha ou revertidas) são registradas em uma tabela na página de Atualizações com:</p>
+            <ul>
+                <li><strong>Versão anterior</strong> e <strong>nova versão</strong></li>
+                <li><strong>Status</strong> — Sucesso, Falha ou Revertido</li>
+                <li><strong>Data e hora</strong> da operação</li>
+                <li><strong>Usuário</strong> que executou</li>
+                <li><strong>Detalhes</strong> — número de arquivos atualizados ou mensagem de erro</li>
+            </ul>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128230;</span> Gerar Pacote de Atualização (Desenvolvedor)</div>
+            <p>Para gerar um pacote de atualização para distribuição, use o script <code>build_release.php</code> via linha de comando:</p>
+            <pre style="background:#1e293b;color:#e2e8f0;padding:16px;border-radius:10px;font-size:.82rem;overflow-x:auto;margin:10px 0;">php build_release.php 1.2.0 "Correções de bugs e melhorias"</pre>
+            <p style="margin-top:10px;">O script gera:</p>
+            <ul>
+                <li><code>releases/v1.2.0.zip</code> — pacote com todos os arquivos do sistema (exceto configurações locais)</li>
+                <li><code>releases/manifest.json</code> — manifesto com versão, changelog, URL de download e checksum SHA-256</li>
+            </ul>
+            <div class="steps" style="margin-top:12px;">
+                <div class="step"><div class="step-content"><strong>Edite o manifest.json</strong><p>Substitua <code>SUBSTITUIR_PELA_URL</code> pela URL real do seu servidor onde o ZIP será hospedado.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Faça upload</strong><p>Envie o ZIP e o manifest.json para o mesmo servidor/diretório.</p></div></div>
+                <div class="step"><div class="step-content"><strong>Configure os clientes</strong><p>Em cada instalação, configure a URL do manifest.json nas Configurações &gt; Atualizações.</p></div></div>
+            </div>
+        </div>
+
+        <div class="feat">
+            <div class="feat-title"><span class="emoji">&#128640;</span> Primeira Instalação do Módulo</div>
+            <p>Se o sistema já está hospedado mas ainda não tem o módulo de atualizações, basta fazer upload dos novos arquivos. A tabela <code>update_log</code> será criada automaticamente no primeiro acesso. Certifique-se de que:</p>
+            <ul>
+                <li>Os valores <code>app_version</code> e <code>update_manifest_url</code> existam na tabela <code>configuracoes</code></li>
+                <li>As pastas <code>storage/backups/</code> e <code>storage/temp/</code> existam e tenham permissão de escrita</li>
+                <li>A extensão <strong>ZipArchive</strong> do PHP esteja habilitada no servidor</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="margin-top:64px;padding:32px 0;border-top:2px solid var(--border);text-align:center;">
+        <p style="color:var(--muted);font-size:.85rem;">Manual do Usuário — <strong>Evo KB</strong> — Sistema de Base de Conhecimento</p>
+        <p style="color:var(--muted);font-size:.78rem;margin-top:6px;">Documentação gerada em 21 de Março de 2026 &nbsp;|&nbsp; 32 seções &nbsp;|&nbsp; Todas as funcionalidades do sistema</p>
+    </div>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+function filtrar(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('.s-link').forEach(l => {
+        l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+
+// Active link tracking
+const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting) {
+            document.querySelectorAll('.s-link').forEach(l => l.style.background = '');
+            const a = document.querySelector(`.s-link[href="#${e.target.id}"]`);
+            if (a) { a.style.background = 'rgba(255,255,255,.08)'; a.style.color = '#fff'; }
+        }
+    });
+}, { rootMargin: '-15% 0px -75% 0px' });
+document.querySelectorAll('.section').forEach(s => obs.observe(s));
+
+// Back to top
+window.addEventListener('scroll', () => {
+    document.getElementById('topBtn').classList.toggle('show', scrollY > 500);
+});
+
+// Close mobile sidebar on link click
+document.querySelectorAll('.s-link').forEach(l => {
+    l.addEventListener('click', () => {
+        if (innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+    });
+});
+</script>
+</body>
+</html>
